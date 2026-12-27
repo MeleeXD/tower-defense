@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tower Defense - Map</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #173b16; }
+  body { display: grid; place-items: center; padding: 12px; font-family: system-ui, sans-serif; }
+  .map-wrap {
+    width: min(100%, 1100px);
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 5px solid #183f18;
+    border-radius: 14px;
+    background: #45c916;
+    box-shadow: 0 8px 24px #0005;
+  }
+  svg { display: block; width: 100%; height: 100%; }
+  .grass { fill: #45c916; }
+  .path-edge { fill: none; stroke: #986126; stroke-width: 100; stroke-linecap: round; stroke-linejoin: round; }
+  .path { fill: none; stroke: #f0b75e; stroke-width: 88; stroke-linecap: round; stroke-linejoin: round; }
+  .tree-shadow { fill: #268b16; opacity: .55; }
+  .tree-top { fill: #159b25; stroke: #075c20; stroke-width: 7; }
+  .tree-highlight { fill: #21b832; }
+  .trunk { fill: #80502a; stroke: #56351f; stroke-width: 5; }
+  .rock { fill: #9ca3aa; stroke: #535b62; stroke-width: 6; }
+  .grass-mark { fill: none; stroke: #239b19; stroke-width: 7; stroke-linecap: round; }
+  .castle-stone { fill: #aeb7bf; stroke: #4d5962; stroke-width: 7; stroke-linejoin: round; }
+  .castle-dark { fill: #252e35; }
+  .red { fill: #ed2732; stroke: #7e1720; stroke-width: 5; }
+  .blue { fill: #1685ed; stroke: #124b9a; stroke-width: 5; }
+  @media (max-width: 600px) { body { padding: 4px; } .map-wrap { border-width: 2px; border-radius: 6px; } }
+</style>
+</head>
+<body>
+<div class="map-wrap" aria-label="Tower defense map, enemy castle on the left and player base on the right">
+<svg viewBox="0 0 1600 900" role="img" aria-labelledby="mapTitle mapDesc" preserveAspectRatio="xMidYMid meet">
+<title id="mapTitle">Tower Defense grassy map</title>
+<desc id="mapDesc">A winding dirt road leads from a red enemy castle at the upper left to a blue player base at the right.</desc>
+<rect class="grass" width="1600" height="900"/>
+<!-- Simple grass tufts -->
+<g class="grass-mark">
+ <path d="M360 70l12 18 10-28 12 28 13-18 M830 70l12 18 10-28 12 28 13-18 M1450 80l12 18 10-28 12 28 13-18"/>
+ <path d="M280 165l12 18 10-28 12 28 13-18 M700 250l12 18 10-28 12 28 13-18 M1190 290l12 18 10-28 12 28 13-18"/>
+ <path d="M20 330l12 18 10-28 12 28 13-18 M320 410l12 18 10-28 12 28 13-18 M1430 430l12 18 10-28 12 28 13-18"/>
+ <path d="M30 620l12 18 10-28 12 28 13-18 M510 730l12 18 10-28 12 28 13-18 M900 820l12 18 10-28 12 28 13-18 M1510 840l12 18 10-28 12 28 13-18"/>
+</g>
+<!-- Winding route -->
+<path class="path-edge" d="M145 225 H420 Q535 225 535 340 V485 Q535 590 650 590 H850 Q965 590 965 475 V440 Q965 370 1070 370 H1115 Q1225 370 1225 485 V650 Q1225 735 1320 735 H1460"/>
+<path class="path" d="M145 225 H420 Q535 225 535 340 V485 Q535 590 650 590 H850 Q965 590 965 475 V440 Q965 370 1070 370 H1115 Q1225 370 1225 485 V650 Q1225 735 1320 735 H1460"/>
+<!-- Trees -->
+<g transform="translate(650 90)"><ellipse class="tree-shadow" cx="0" cy="78" rx="73" ry="15"/><path class="trunk" d="M-17 15h34l8 60h-50z"/><circle class="tree-top" cx="0" cy="-5" r="62"/><circle class="tree-highlight" cx="-20" cy="-24" r="25"/></g>
+<g transform="translate(1180 105)"><ellipse class="tree-shadow" cx="0" cy="78" rx="73" ry="15"/><path class="trunk" d="M-17 15h34l8 60h-50z"/><circle class="tree-top" cx="0" cy="-5" r="62"/><circle class="tree-highlight" cx="-20" cy="-24" r="25"/></g>
+<g transform="translate(1530 220)"><ellipse class="tree-shadow" cx="0" cy="78" rx="73" ry="15"/><path class="trunk" d="M-17 15h34l8 60h-50z"/><circle class="tree-top" cx="0" cy="-5" r="62"/><circle class="tree-highlight" cx="-20" cy="-24" r="25"/></g>
+<g transform="translate(125 455)"><ellipse class="tree-shadow" cx="0" cy="78" rx="73" ry="15"/><path class="trunk" d="M-17 15h34l8 60h-50z"/><circle class="tree-top" cx="0" cy="-5" r="62"/><circle class="tree-highlight" cx="-20" cy="-24" r="25"/></g>
+<g transform="translate(330 690)"><ellipse class="tree-shadow" cx="0" cy="78" rx="73" ry="15"/><path class="trunk" d="M-17 15h34l8 60h-50z"/><circle class="tree-top" cx="0" cy="-5" r="62"/><circle class="tree-highlight" cx="-20" cy="-24" r="25"/></g>
+<g transform="translate(690 820)"><ellipse class="tree-shadow" cx="0" cy="65" rx="73" ry="15"/><path class="trunk" d="M-17 15h34l8 50h-50z"/><circle class="tree-top" cx="0" cy="-5" r="62"/><circle class="tree-highlight" cx="-20" cy="-24" r="25"/></g>
+<g transform="translate(1030 730)"><ellipse class="tree-shadow" cx="0" cy="78" rx="73" ry="15"/><path class="trunk" d="M-17 15h34l8 60h-50z"/><circle class="tree-top" cx="0" cy="-5" r="62"/><circle class="tree-highlight" cx="-20" cy="-24" r="25"/></g>
+<!-- Rocks -->
+<path class="rock" d="M870 145l25-32 39-4 27 28-9 27-70 3z"/>
+<path class="rock" d="M1370 315l23-30 40-3 25 28-8 26-70 2z"/>
+<path class="rock" d="M75 755l22-29 42-5 28 27-8 27-72 3z"/>
+<!-- Enemy castle -->
+<g transform="translate(28 78)">
+ <path class="castle-stone" d="M0 18h188v135H0z M-8 18V-2h42v20h35V-2h42v20h35V-2h42v20h8"/>
+ <path class="castle-dark" d="M57 153v-40a38 38 0 0 1 76 0v40z"/>
+ <path class="red" d="M18 42h26v61l-13-10-13 10z M145 42h26v61l-13-10-13 10z"/>
+ <path class="red" d="M82-55v70h-7v-70z M82-54l58 12-25 25-33-8z"/>
+</g>
+<!-- Player base -->
+<g transform="translate(1395 555)">
+ <path class="castle-stone" d="M0 18h188v135H0z M-8 18V-2h42v20h35V-2h42v20h35V-2h42v20h8"/>
+ <path class="castle-dark" d="M57 153v-40a38 38 0 0 1 76 0v40z"/>
+ <path class="blue" d="M18 42h26v61l-13-10-13 10z M145 42h26v61l-13-10-13 10z"/>
+ <path class="blue" d="M82-55v70h-7v-70z M82-54l58 12-25 25-33-8z"/>
+</g>
+</svg>
+</div>
+</body>
+</html>
